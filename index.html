@@ -8,12 +8,82 @@
     body {
       text-align: center;
     }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+
+      background-color: rgb(0, 255, 0);
+    }
+    #pwheat {
+  color: rgb(242, 0, 242);
+    }
+    #pwheat {
+      position: absolute;
+      bottom: 100px;
+      left: 100px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <h1>Farm Gam</h1>
-  <p>EEEE</p>
-  <button id="pwheat">Plant Wheat</button>
-  <span id="wheatseeds">WheatSeeds: </span>
+  <h1>Farm Game</h1>
+  <p>Grow stuff, then sell them!</p>
+  <img id="pwheat" src="images/plot.png">
+  <p></p>
+  <span>Wheat Seeds: </span>
+  <span id="wheatseeds">0</span>
+  <p></p>
+  <span>Wheat:</span> <span id="hwheat">0</span>
+  <p></p>
+  <span>Coins:</span> <span id="cions">0</span>
+  <p></p>
+  <button id="sellwheat">Sell Wheat</button>
+  <script>
+      document.getElementById("wheatseeds")
+      wheatseeds.textContent = "3"
+      document.getElementById("pwheat")
+      let wheat_seeds = 3
+      let wheat = 0
+      let coins = 0
+      const plot1Img = document.getElementById("pwheat")
+      let harvP = 1
+      function harvestWheat() {
+          wheat = wheat + Math.floor(Math.random() * (3 * harvP)) + 1;
+          wheat_seeds = wheat_seeds + Math.floor(Math.random() * (5 * harvP)) + 1;
+          hwheat.textContent = wheat
+      }
+      function plantWheat() {
+        if (wheat_seeds > 0) {
+              wheat_seeds = wheat_seeds - 1
+              displayAmount();
+              plot1Img.src = "wheatone.png";
+              setTimeout(function () {
+                harvestWheat();
+                displayAmount();
+              }, 2000);
+              
+          }
+      }
+      function displayAmount() {
+          wheatseeds.textContent = wheat_seeds
+          hwheat.textContent = wheat
+          cions.textContent = coins
+      }
+      function sell_Wheat () {
+        if (wheat > 0) {
+          wheat = wheat - 1
+        coins = coins + 2
+        displayAmount();
+
+        }
+        
+      }
+      pwheat.addEventListener("click", function () {
+          plantWheat();
+      })
+      sellwheat.addEventListener("click", function () {
+          sell_Wheat();
+      })
+  </script>
 </body>
 </html>
