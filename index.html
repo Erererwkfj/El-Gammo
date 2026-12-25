@@ -47,22 +47,43 @@
       let coins = 0
       const plot1Img = document.getElementById("pwheat")
       let harvP = 1
+      let isGrowingP1 = false
+      let plot1ST = "empty"
       function harvestWheat() {
           wheat = wheat + Math.floor(Math.random() * (3 * harvP)) + 1;
           wheat_seeds = wheat_seeds + Math.floor(Math.random() * (5 * harvP)) + 1;
           hwheat.textContent = wheat
       }
       function plantWheat() {
+        if (isGrowingP1) return;
+        
         if (wheat_seeds > 0) {
+              isGrowingP1 = true;
+              plot1ST = "progress"
               wheat_seeds = wheat_seeds - 1
               displayAmount();
               plot1Img.src = "wheatone.png";
               setTimeout(function () {
-                harvestWheat();
-                displayAmount();
-              }, 2000);
+                  plot1Img.src = "wheat2.png";
+                }, 5000);
+              setTimeout(function () {
+                  plot1Img.src = "wheat3.png";
+                }, 5000);
+              setTimeout(function () {
+                plot1Img.src = "wheatfin.png"
+                plot1ST = "done"
+              
+              }, 15000);
               
           }
+      }
+      function harvestWheat1() {
+        pwheat.addEventListener("click", function () {
+          harvestWheat();
+          plot1Img.src = "plot.png"
+          isGrowingP1 = false;
+        displayAmount();
+        })
       }
       function displayAmount() {
           wheatseeds.textContent = wheat_seeds
@@ -79,7 +100,14 @@
         
       }
       pwheat.addEventListener("click", function () {
+        if (plot1ST === "empty") {
           plantWheat();
+        } elif (plot1ST === "progress") {
+          return;
+        } elif (plot1ST === "done") {
+          harvestWheat1();
+          plot1ST = "empty"
+        }
       })
       sellwheat.addEventListener("click", function () {
           sell_Wheat();
