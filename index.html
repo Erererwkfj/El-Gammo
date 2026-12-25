@@ -68,7 +68,7 @@
                 }, 5000);
               setTimeout(function () {
                   plot1Img.src = "wheat3.png";
-                }, 5000);
+                }, 10000);
               setTimeout(function () {
                 plot1Img.src = "wheatfin.png"
                 plot1ST = "done"
@@ -78,11 +78,10 @@
           }
       }
       function harvestWheat1() {
-        pwheat.addEventListener("click", function () {
           harvestWheat();
           plot1Img.src = "plot.png"
           isGrowingP1 = false;
-        displayAmount();
+          displayAmount();
         })
       }
       function displayAmount() {
