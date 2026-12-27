@@ -41,7 +41,7 @@ function plantWheat2() {
                   p2wheat.src = "wheat2.png";
                 }, 5000);
               setTimeout(function () {
-                  plot1Img.src = "wheat3.png";
+                  p2wheat.src = "wheat3.png";
                 }, 10000);
               setTimeout(function () {
                 p2wheat.src = "wheatfin.png"
