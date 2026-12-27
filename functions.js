@@ -75,6 +75,9 @@ function plantWheat2() {
             p2wheat.style.display = "block";
 
           }
+          if (boughtP2 === true) {
+                     p2wheat.src = "plot.png";
+          }
       }
       function sell_Wheat () {
         if (wheat > 0) {
