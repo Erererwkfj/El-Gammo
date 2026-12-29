@@ -32,6 +32,13 @@
       cursor: pointer;
       display: none;
     }
+    #p3wheat {
+      position: absolute;
+      bottom: 242px;
+      left: 248px;
+      cursor: pointer;
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -39,6 +46,7 @@
   <p>Grow stuff, then sell them!</p>
   <img id="pwheat" src="plot.png">
   <img id="p2wheat" src="locked1.png">
+  <img id="p3wheat" src="locked1.png">
   <p></p>
   <span>Wheat Seeds: </span>
   <span id="wheatseeds">0</span>
@@ -53,48 +61,78 @@
   <script src="variables.js"></script>
   <script src="functions.js"></script>
   <script>
-    loadGame();
-
     p2wheat.style.display = "none";
+    p3wheat.style.display = "none";
+    loadGame();
+    displayAmount();
 
-      pwheat.addEventListener("click", function () {
-        if (plot1ST === "empty") {
-          plantWheat();
-        } else if (plot1ST === "progress") {
-          return;
-        } else if (plot1ST === "done") {
-          harvestWheat1();
-          plot1ST = "empty"
-        }
-      })
-      p2wheat.addEventListener("click", function () {
-        if (boughtP2 === false) {
-          if (coins >= 100) {
+    if (boughtP2 === true) {
+      p2wheat.src = "plot.png";
+      p2wheat.style.display = "block";
+    }
+    if (boughtP3 === true) {
+      p3wheat.src = "plot.png";
+      p3wheat.style.display = "block";
+    }
+
+    pwheat.addEventListener("click", function () {
+      if (plot1ST === "empty") {
+        plantWheat();
+      } else if (plot1ST === "progress") {
+        return;
+      } else if (plot1ST === "done") {
+        harvestWheat1();
+        plot1ST = "empty";
+      }
+    });
+
+    p2wheat.addEventListener("click", function () {
+      if (boughtP2 === false) {
+        if (coins >= 100) {
           coins = coins - 100;
           boughtP2 = true;
           p2wheat.src = "plot.png";
           displayAmount();
-          }
-        } else if (boughtP2 === true) {
-        if (plot2ST === "empty" && boughtP2 === true) {
-        plantWheat2(); 
-          } else if (plot2ST === "progress" && boughtP2 === true) {
-        return;
-          } else if (plot2ST === "done" && boughtP2 === true) {
-        harvestWheat2();
-        plot2ST = "empty"
-          }
-
         }
-        
-      })
-      sellwheat.addEventListener("click", function () {
-          sell_Wheat();
-      })
+      } else if (boughtP2 === true) {
+        if (plot2ST === "empty") {
+          plantWheat2();
+        } else if (plot2ST === "progress") {
+          return;
+        } else if (plot2ST === "done") {
+          harvestWheat2();
+          plot2ST = "empty";
+        }
+      }
+    });
+
+    p3wheat.addEventListener("click", function () {
+      if (boughtP3 === false) {
+        if (coins >= 100) {
+          coins = coins - 100;
+          boughtP3 = true;
+          p3wheat.src = "plot.png";
+          displayAmount();
+        }
+      } else if (boughtP3 === true) {
+        if (plot3ST === "empty") {
+          plantWheat3();
+        } else if (plot3ST === "progress") {
+          return;
+        } else if (plot3ST === "done") {
+          harvestWheat3();
+          plot3ST = "empty";
+        }
+      }
+    });
+
+    sellwheat.addEventListener("click", function () {
+      sell_Wheat();
+    });
+
     setInterval(function () {
-        saveGame();
-      }, 5000);
-    
+      saveGame();
+    }, 5000);
   </script>
 </body>
 </html>
