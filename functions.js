@@ -51,6 +51,29 @@ function plantWheat2() {
               
           }
       }
+function plantWheat3() {
+        if (isGrowingP3) return;
+        
+        if (wheat_seeds > 0) {
+              isGrowingP3 = true;
+              plot3ST = "progress"
+              wheat_seeds = wheat_seeds - 1
+              displayAmount();
+              p3wheat.src = "wheatone.png";
+              setTimeout(function () {
+                  p3wheat.src = "wheat2.png";
+                }, 5000);
+              setTimeout(function () {
+                  p3wheat.src = "wheat3.png";
+                }, 10000);
+              setTimeout(function () {
+                p3wheat.src = "wheatfin.png"
+                plot3ST = "done"
+              
+              }, 15000);
+              
+          }
+      }
       function harvestWheat1() {
           harvestWheat();
           plot1Img.src = "plot.png"
@@ -65,6 +88,13 @@ function plantWheat2() {
           displayAmount();
       
       }
+      function harvestWheat3() {
+          harvestWheat();
+          p3wheat.src = "plot.png"
+          isGrowingP3 = false;
+          displayAmount();
+      
+      }
       function displayAmount() {
           wheatseeds.textContent = wheat_seeds
           hwheat.textContent = wheat
@@ -75,14 +105,16 @@ function plantWheat2() {
             p2wheat.style.display = "block";
 
           }
-          if (boughtP2 === true) {
-                     p2wheat.src = "plot.png";
+                          if (xp >= 100) {
+            p3wheat.style.display = "block";
+
           }
+
       }
       function sell_Wheat () {
         if (wheat > 0) {
           wheat = wheat - 1
-        coins = coins + 2
+        coins = coins + 4
         displayAmount();
 
         }
