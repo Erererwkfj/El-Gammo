@@ -53,6 +53,8 @@
   <p></p>
   <span>Wheat:</span> <span id="hwheat">0</span>
   <p></p>
+  <span>:</span> <span id="ugiuftyg">0</span>
+  <p></p>
   <span>Coins:</span> <span id="cions">0</span>
   <p></p>
   <span>XP:</span> <span id="xpp">0</span>
@@ -76,13 +78,13 @@
     }
 
     pwheat.addEventListener("click", function () {
-      if (plot1ST === "empty") {
+      if (plot1.plotST === "empty") {
         plantWheat();
-      } else if (plot1ST === "progress") {
+      } else if (plot1.plotST === "progress") {
         return;
-      } else if (plot1ST === "done") {
+      } else if (plot1.plotST === "done") {
         harvestWheat1();
-        plot1ST = "empty";
+        plot1.plotST = "empty";
       }
     });
 
@@ -95,13 +97,13 @@
           displayAmount();
         }
       } else if (boughtP2 === true) {
-        if (plot2ST === "empty") {
+        if (plot2.plotST === "empty") {
           plantWheat2();
-        } else if (plot2ST === "progress") {
+        } else if (plot2.plotST === "progress") {
           return;
-        } else if (plot2ST === "done") {
+        } else if (plot2.plotST === "done") {
           harvestWheat2();
-          plot2ST = "empty";
+          plot2.plotST = "empty";
         }
       }
     });
@@ -115,13 +117,13 @@
           displayAmount();
         }
       } else if (boughtP3 === true) {
-        if (plot3ST === "empty") {
+        if (plot3.plotST === "empty") {
           plantWheat3();
-        } else if (plot3ST === "progress") {
+        } else if (plot3.plotST === "progress") {
           return;
-        } else if (plot3ST === "done") {
+        } else if (plot3.plotST === "done") {
           harvestWheat3();
-          plot3ST = "empty";
+          plot3.plotST = "empty";
         }
       }
     });
