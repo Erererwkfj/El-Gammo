@@ -86,7 +86,7 @@ function startPlantingR(plot) {
     plot.isGrowing = true;
     plot.PR = Date.now();
             plot.plotST = "progress"
-    rice_seeds = rice_seeds - Math.floor(Math.random() * 3) + 1;
+    rice_seeds = rice_seeds - (Math.floor(Math.random() * 3) + 1);
     displayAmount();
     plot.img.src = "rice1.png";
 
@@ -121,7 +121,7 @@ function harvestWheat() {
 }
 function harvestRice() {
           rice = rice + Math.floor(Math.random() * (8 * harvP)) + 1;
-          wheat_seeds = wheat_seeds + Math.floor(Math.random() * (26 * harvP)) + 1;
+          wheat_seeds = rice_seeds + Math.floor(Math.random() * (26 * harvP)) + 1;
           xp = xp + 7
           hrice.textContent = rice
           xpp.textContent = xp
