@@ -23,3 +23,20 @@ let boughtP2 = false
 let plot3ST = "empty"
 let boughtP3 = false
 
+let progW = false
+let progR = false
+
+let plantingWheat = true
+let plantingRice = false
+let unlockedRice = false
+
+let rice = 0
+let rice_seeds = 0
+const sellrice = document.getElementById("sellrice")
+const rs = document.getElementById("rs")
+const riceseeds = document.getElementById("riceseeds")
+const ricename = document.getElementById("ricename")
+const hrice = document.getElementById("hrice")
+const pwheatsp = document.getElementById("pwheatsp")
+const pricesp = document.getElementById("pricesp")
+const buyriceseeds = document.getElementById("buyriceseeds")
