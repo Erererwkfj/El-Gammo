@@ -46,12 +46,19 @@
     #rs, #riceseeds, #ricename, #hrice, #pricesp, #buyriceseeds, #sellrice {
       display: none;
     }
+    
     #pwheatsp {
       background-color: rgb(0, 140, 0);
     }
     #pricesp {
       background-color: rgb(140, 0, 0);
     }
+    #scs, #sugarcaneseeds, #sugarcanename, #hsugarcane, #psugarcanesp, #buysugarcaneseeds, #sellsugarcane {
+  display: none;
+}
+#psugarcanesp {
+  background-color: rgb(140, 0, 0);
+}
   </style>
 </head>
 <body>
@@ -86,74 +93,71 @@
   <script>
     p2wheat.style.display = "none";
     p3wheat.style.display = "none";
+
     loadGame();
-    displayAmount();
 
     if (boughtP2 === true) {
-      p2wheat.src = "plot.png";
       p2wheat.style.display = "block";
+      if (plot2.plotST === "empty" && !plot2.crop) {
+        p2wheat.src = "plot.png";
+      }
     }
     if (boughtP3 === true) {
-      p3wheat.src = "plot.png";
       p3wheat.style.display = "block";
+      if (plot3.plotST === "empty" && !plot3.crop) {
+        p3wheat.src = "plot.png";
+      }
     }
     if (unlockedRice === true) {
       sellrice.style.display = "block";
-            rs.style.display = "block";
-            riceseeds.style.display = "block";
-            ricename.style.display = "block";
-            hrice.style.display = "block";
-            pricesp.style.display = "block";
-            buyriceseeds.style.display = "block";
+      rs.style.display = "block";
+      riceseeds.style.display = "block";
+      ricename.style.display = "block";
+      hrice.style.display = "block";
+      pricesp.style.display = "block";
+      buyriceseeds.style.display = "block";
     }
-    loadGame();
+
     displayAmount();
 
+    pwheatsp.addEventListener("click", function () {
+      pwheatsp.style.backgroundColor = "rgb(0, 140, 0)";
+      pricesp.style.backgroundColor = "rgb(140, 0, 0)";
+      plantingWheat = true;
+      plantingRice = false;
+    });
 
+    pricesp.addEventListener("click", function () {
+      pwheatsp.style.backgroundColor = "rgb(140, 0, 0)";
+      pricesp.style.backgroundColor = "rgb(0, 140, 0)";
+      plantingWheat = false;
+      plantingRice = true;
+    });
 
-pwheatsp.addEventListener("click", function () {
-  
-  pwheatsp.style.backgroundColor = "rgb(0, 140, 0)"
-  pricesp.style.backgroundColor = "rgb(140, 0, 0)"
-  plantingWheat = true
-  plantingRice = false
-})
-pricesp.addEventListener("click", function () {
-  pwheatsp.style.backgroundColor = "rgb(140, 0, 0)"
-  pricesp.style.backgroundColor = "rgb(0, 140, 0)"
-  plantingWheat = false
-  plantingRice = true
-})
-
-
-
-  
     buyriceseeds.addEventListener("click", function () {
       if (coins >= 500) {
-        coins = coins - 500
-        rice_seeds = rice_seeds + 1
-        displayAmount()
+        coins = coins - 500;
+        rice_seeds = rice_seeds + 1;
+        displayAmount();
       }
-    })
+    });
 
     pwheat.addEventListener("click", function () {
-      if (plot1.plotST === "empty" && plantingWheat === true) {
-        plantWheat();
-      } else if (plot1.plotST === "progress" && plantingWheat === true) {
+      if (plot1.plotST === "progress") {
         return;
-      } else if (plot1.plotST === "done" && plantingWheat === true && plot1.progW === true) {
-        harvestWheat1();
+      }
+      if (plot1.plotST === "empty" && plantingWheat === true) {
+        startPlanting(plot1, wheatPlant);
+      } else if (plot1.plotST === "done" && plot1.crop === "wheat") {
+        finHarvest(plot1, wheatPlant);
         plot1.plotST = "empty";
       }
       if (plot1.plotST === "empty" && plantingRice === true) {
-        plantRice();
-      } else if (plot1.plotST === "progress" && plantingRice === true) {
-        return;
-      } else if (plot1.plotST === "done" && plantingRice === true && plot1.progR === true) {
-        harvestRice1();
+        startPlanting(plot1, ricePlant);
+      } else if (plot1.plotST === "done" && plot1.crop === "rice") {
+        finHarvest(plot1, ricePlant);
         plot1.plotST = "empty";
       }
-      
     });
 
     p2wheat.addEventListener("click", function () {
@@ -165,20 +169,19 @@ pricesp.addEventListener("click", function () {
           displayAmount();
         }
       } else if (boughtP2 === true) {
-        if (plot2.plotST === "empty" && plantingWheat === true) {
-          plantWheat2();
-        } else if (plot2.plotST === "progress" && plantingWheat === true) {
+        if (plot2.plotST === "progress") {
           return;
-        } else if (plot2.plotST === "done" && plantingWheat === true && plot2.progW === true) {
-          harvestWheat2();
+        }
+        if (plot2.plotST === "empty" && plantingWheat === true) {
+          startPlanting(plot2, wheatPlant);
+        } else if (plot2.plotST === "done" && plot2.crop === "wheat") {
+          finHarvest(plot2, wheatPlant);
           plot2.plotST = "empty";
         }
         if (plot2.plotST === "empty" && plantingRice === true) {
-          plantRice2();
-        } else if (plot2.plotST === "progress" && plantingRice === true) {
-          return;
-        } else if (plot2.plotST === "done" && plantingRice === true && plot2.progR === true) {
-          harvestRice2();
+          startPlanting(plot2, ricePlant);
+        } else if (plot2.plotST === "done" && plot2.crop === "rice") {
+          finHarvest(plot2, ricePlant);
           plot2.plotST = "empty";
         }
       }
@@ -193,35 +196,38 @@ pricesp.addEventListener("click", function () {
           displayAmount();
         }
       } else if (boughtP3 === true) {
-        if (plot3.plotST === "empty" && plantingWheat === true) {
-          plantWheat3();
-        } else if (plot3.plotST === "progress" && plantingWheat === true) {
+        if (plot3.plotST === "progress") {
           return;
-        } else if (plot3.plotST === "done" && plantingWheat === true && plot3.progW === true) {
-          harvestWheat3();
+        }
+        if (plot3.plotST === "empty" && plantingWheat === true) {
+          startPlanting(plot3, wheatPlant);
+        } else if (plot3.plotST === "done" && plot3.crop === "wheat") {
+          finHarvest(plot3, wheatPlant);
           plot3.plotST = "empty";
         }
         if (plot3.plotST === "empty" && plantingRice === true) {
-          plantRice3();
-        } else if (plot3.plotST === "progress" && plantingRice === true) {
-          return;
-        } else if (plot3.plotST === "done" && plantingRice === true && plot3.progR === true) {
-          harvestRice3();
+          startPlanting(plot3, ricePlant);
+        } else if (plot3.plotST === "done" && plot3.crop === "rice") {
+          finHarvest(plot3, ricePlant);
           plot3.plotST = "empty";
         }
       }
     });
 
     sellwheat.addEventListener("click", function () {
-      sell_Wheat();
+      sell(wheatPlant);
+      displayAmount();
     });
+
     sellrice.addEventListener("click", function () {
-      sell_Rice();
+      sell(ricePlant);
+      displayAmount();
     });
 
     setInterval(function () {
       saveGame();
-    }, 5000);
+    }, 100);
   </script>
 </body>
 </html>
+<!-- end of index.html -->
