@@ -33,9 +33,11 @@ const plot3 = {
 function harvest(plant) {
   if (plant.name === "wheat") {
     wheat = wheat + Math.floor(Math.random() * (2 * harvP) + 1);
+    wheat_seeds = wheat_seeds + Math.floor(Math.random() * (2 * harvP) + 1);
   }
   if (plant.name === "rice") {
     rice = rice + Math.floor(Math.random() * (4 * harvP) + 1);
+    rice_seeds = rice_seeds + Math.floor(Math.random() * (2 * harvP) + 1);
   }
 }
 
