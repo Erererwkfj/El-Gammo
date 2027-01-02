@@ -43,13 +43,15 @@ function harvest(plant) {
 
 function sell(plant) {
   if (plant.name === "wheat") {
+    if (wheat > 0) {
     wheat = wheat - 1;
     coins = coins + 3;
-  }
+    }}
   if (plant.name === "rice") {
+    if (rice > 0) {
     rice = rice - 1;
     coins = coins + 2;
-  }
+    }}
 }
 
 function displayAmount() {
