@@ -3,6 +3,9 @@ wheatseeds.textContent = "3"
 const pwheat = document.getElementById("pwheat")
 const p2wheat = document.getElementById("p2wheat")
 const p3wheat = document.getElementById("p3wheat")
+const p4wheat = document.getElementById("p4wheat")
+const p5wheat = document.getElementById("p5wheat")
+const p6wheat = document.getElementById("p6wheat")
 const hwheat = document.getElementById("hwheat")
 hwheat.textContent = "0"
 const xpp = document.getElementById("xpp")
@@ -22,6 +25,9 @@ let plot2ST = "empty"
 let boughtP2 = false
 let plot3ST = "empty"
 let boughtP3 = false
+let boughtP4 = false
+let boughtP5 = false
+let boughtP6 = false
 
 let progW = false
 let progR = false
@@ -46,13 +52,13 @@ let sugarcane_seeds = 0;
 let unlockedSugarcane = false;
 let plantingSugarcane = false;
 
-// const scs = document.getElementById("scs");
-// const sugarcaneseeds = document.getElementById("sugarcaneseeds");
-// const sugarcanename = document.getElementById("sugarcanename");
-// const hsugarcane = document.getElementById("hsugarcane");
-// const psugarcanesp = document.getElementById("psugarcanesp");
-// const buysugarcaneseeds = document.getElementById("buysugarcaneseeds");
-// const sellsugarcane = document.getElementById("sellsugarcane");
+ const scs = document.getElementById("scs");
+const sugarcaneseeds = document.getElementById("sugarcaneseeds");
+const sugarcanename = document.getElementById("sugarcanename");
+const hsugarcane = document.getElementById("hsugarcane");
+ const psugarcanesp = document.getElementById("psugarcanesp");
+ const buysugarcaneseeds = document.getElementById("buysugarcaneseeds");
+ const sellsugarcane = document.getElementById("sellsugarcane");
 
 
 
@@ -67,6 +73,16 @@ const wheatPlant = {
   doneSrc: "wheatfin.png",
   xpReward: 5
 };
+const scPlant = {
+  name: "sugarcane",
+  duration: 360000,
+  stages: [
+    { time: 0, src: "sc1.png" },
+    { time: 180000, src: "sc2.png" }
+  ],
+  doneSrc: "sc3.png",
+  xpReward: 14
+};
 const ricePlant = {
   name: "rice",
   duration: 42500,
@@ -80,4 +96,5 @@ const ricePlant = {
   doneSrc: "ricefin.png",
   xpReward: 7
 };
+const sugarcanePlant = scPlant;
 // end of variables.js
