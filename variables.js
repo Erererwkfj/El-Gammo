@@ -80,7 +80,7 @@ const scPlant = {
     { time: 0, src: "sc1.png" },
     { time: 180000, src: "sc2.png" }
   ],
-  doneSrc: "sc3.png",
+  doneSrc: "scfin.png",
   xpReward: 14
 };
 const ricePlant = {
