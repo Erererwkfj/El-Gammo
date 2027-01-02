@@ -40,3 +40,44 @@ const hrice = document.getElementById("hrice")
 const pwheatsp = document.getElementById("pwheatsp")
 const pricesp = document.getElementById("pricesp")
 const buyriceseeds = document.getElementById("buyriceseeds")
+
+let sugarcane = 0;
+let sugarcane_seeds = 0;
+let unlockedSugarcane = false;
+let plantingSugarcane = false;
+
+// const scs = document.getElementById("scs");
+// const sugarcaneseeds = document.getElementById("sugarcaneseeds");
+// const sugarcanename = document.getElementById("sugarcanename");
+// const hsugarcane = document.getElementById("hsugarcane");
+// const psugarcanesp = document.getElementById("psugarcanesp");
+// const buysugarcaneseeds = document.getElementById("buysugarcaneseeds");
+// const sellsugarcane = document.getElementById("sellsugarcane");
+
+
+
+const wheatPlant = {
+  name: "wheat",
+  duration: 15000,
+  stages: [
+    { time: 0, src: "wheatone.png" },
+    { time: 5000, src: "wheat2.png" },
+    { time: 10000, src: "wheat3.png" }
+  ],
+  doneSrc: "wheatfin.png",
+  xpReward: 5
+};
+const ricePlant = {
+  name: "rice",
+  duration: 42500,
+  stages: [
+    { time: 0, src: "rice1.png" },
+    { time: 8500, src: "rice2.png" },
+    { time: 17000, src: "rice3.png" },
+    { time: 25500, src: "rice4.png" },
+    { time: 34000, src: "rice5.png" }
+  ],
+  doneSrc: "ricefin.png",
+  xpReward: 7
+};
+// end of variables.js
